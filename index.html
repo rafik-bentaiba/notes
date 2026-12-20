@@ -1,278 +1,764 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CFPA 03 Mostaganem — إنشاء المواقع</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes · Stagiaires</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-<!-- Font + Icônes -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    :root {
+      --bg: #06060f;
+      --glass: rgba(255, 255, 255, 0.04);
+      --glass-hover: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-bright: rgba(168, 85, 247, 0.45);
+      --text: #f0f0ff;
+      --text-dim: #8b8ba7;
+      --text-mute: #5a5a72;
+      --purple: #a855f7;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --grad: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+    }
 
-<style>
-:root{
-  --bg: #02040a;
-  --card: #0a0f1a;
-  --text: #b4d9ff;
-  --primary: #00aaff;
-  --accent: #00e5ff;
-  --header-gradient: linear-gradient(135deg,#001a33,#004c99);
-  --neon: 0 0 10px #00caff,0 0 20px #00caff,0 0 30px #0088ff;
-  --glass: rgba(0,80,255,0.15);
-}
-html.dark{
-  --bg:#000;
-  --card:#010409;
-  --text:#a7c9ff;
-  --primary:#33bbff;
-  --accent:#00e1ff;
-  --header-gradient: linear-gradient(135deg,#000814,#003459);
-  --glass: rgba(0,150,255,0.12);
-  color-scheme: dark;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:"Poppins",sans-serif;}
-.top-controls{position:absolute;top:15px;left:15px;display:flex;gap:10px;z-index:10;}
-.top-controls button{padding:8px 14px;background:var(--glass);border:1px solid rgba(0,150,255,0.5);border-radius:10px;color:var(--text);backdrop-filter:blur(6px);font-weight:600;cursor:pointer;text-shadow:var(--neon);}
-.lang-btn.active{box-shadow:var(--neon);}
-header.hero{height:75vh;background:var(--header-gradient);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 5%;color:white;position:relative;box-shadow:var(--neon);}
-.hero h1{font-size:2.5rem;font-weight:700;text-shadow:var(--neon);overflow:hidden;white-space:nowrap;border-right:0.15em solid var(--accent);width:0;animation:typing 4s steps(40) forwards;}
-@keyframes typing{from{width:0;}to{width:100%;}}
-.hero p{margin-top:10px;font-size:1.2rem;opacity:0.9;}
-/* SLIDER FONDU */
-.slider{width:100%;max-width:1000px;height:350px;margin:40px auto;position:relative;overflow:hidden;border-radius:20px;box-shadow:var(--neon);}
-.slide-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;filter:brightness(0.85);}
-.slide-img.active{opacity:1;}
-.btn-prev,.btn-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.4);color:white;border:none;padding:10px 16px;font-size:20px;border-radius:50%;cursor:pointer;text-shadow:var(--neon);}
-.btn-prev{left:10px;}
-.btn-next{right:10px;}
-section{max-width:1100px;margin:40px auto;padding:0 5%;}
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
-.card{background:var(--card);border-radius:18px;padding:25px;box-shadow:var(--neon);border:1px solid rgba(0,150,255,0.3); text-align:center;transition: transform 0.3s ease, box-shadow 0.3s ease;}
-.card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 20px #00caff, 0 0 40px #00caff, 0 0 60px #00e5ff;
-}
-.card h2{margin-bottom:10px;font-size:1.4rem;color:var(--accent);text-shadow:var(--neon);}
-.btn-inscription{display:inline-block;margin:20px auto;padding:14px 25px;font-size:1.2rem;color:white;background:#007BFF;border-radius:14px;text-decoration:none;font-weight:600;box-shadow:var(--neon);transition:.3s;}
-.btn-inscription:hover{transform:scale(1.06);background:#009dff;box-shadow:0 0 20px #00e5ff;}
-.map-container{margin-top:25px;border-radius:20px;overflow:hidden;box-shadow:var(--neon);}
-footer{text-align:center;padding:25px;color:var(--text);opacity:0.8;margin-top:30px;}
-.hidden{display:none;}
-.choice{cursor:pointer; padding:10px 20px; margin:0 5px; background:var(--card); border-radius:10px; box-shadow:var(--neon);}
-.choice.active{background:var(--primary);}
+    html { scroll-behavior: smooth; }
 
-/* RESPONSIVE */
-@media(max-width:768px){
-  .hero h1{font-size:1.8rem; animation:typing 3s steps(30) forwards;text-wrap: wrap;}
-  .hero p{font-size:1rem;}
-  .slider{height:250px;}
-  .slide-img{height:250px;}
-}
-@media(max-width:480px){
-  .hero h1{font-size:1.5rem; animation:typing 2.5s steps(25) forwards;text-wrap: wrap;}
-  .hero p{font-size:0.9rem;}
-  .slider{height:180px;}
-  .slide-img{height:180px;}
-}
-</style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* --- Blobs de dégradé animés en arrière-plan --- */
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: -1;
+      pointer-events: none;
+    }
+    body::before {
+      top: -15%;
+      left: -10%;
+      width: 55vw;
+      height: 55vw;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.35), transparent 70%);
+      animation: float1 22s ease-in-out infinite;
+    }
+    body::after {
+      bottom: -20%;
+      right: -10%;
+      width: 55vw;
+      height: 55vw;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.3), transparent 70%);
+      animation: float2 28s ease-in-out infinite;
+    }
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, -40px) scale(1.1); }
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-40px, 40px) scale(1.15); }
+    }
+
+    /* --- Barre supérieure --- */
+    .topbar {
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 6, 15, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--grad);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 24px rgba(168, 85, 247, 0.4);
+    }
+
+    /* --- Conteneur principal --- */
+    #app {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeInUp 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #fff 0%, #a855f7 55%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.75rem;
+    }
+    .subtitle {
+      color: var(--text-dim);
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* --- Vue classes --- */
+    .grille {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .carte {
+      position: relative;
+      padding: 2rem 1.5rem;
+      border-radius: 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .carte::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      padding: 1px;
+      background: var(--grad);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s;
+      pointer-events: none;
+    }
+    .carte:hover {
+      transform: translateY(-6px);
+      background: var(--glass-hover);
+      box-shadow: 0 24px 60px rgba(168, 85, 247, 0.28);
+    }
+    .carte:hover::after { opacity: 1; }
+    .carte .nom-classe {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .carte .count {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    /* --- Vue stagiaires --- */
+    .retour {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      transition: all 0.25s;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .retour:hover {
+      background: var(--glass-hover);
+      border-color: var(--border-bright);
+      transform: translateX(-3px);
+    }
+
+    .liste-stagiaires {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .stagiaire {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.4rem;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      color: var(--text);
+    }
+    .stagiaire:hover {
+      background: var(--glass-hover);
+      border-color: var(--border-bright);
+      transform: translateX(6px);
+      box-shadow: 0 10px 40px rgba(168, 85, 247, 0.18);
+    }
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--grad);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #fff;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+    .stagiaire-info { flex: 1; min-width: 0; }
+    .stagiaire-nom {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 0.1rem;
+    }
+    .stagiaire-date {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+    .chevron {
+      color: var(--text-mute);
+      font-size: 1.3rem;
+      transition: transform 0.25s, color 0.25s;
+    }
+    .stagiaire:hover .chevron {
+      color: var(--purple);
+      transform: translateX(4px);
+    }
+
+    /* --- Vue détail --- */
+    .entete {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 2rem;
+      border-radius: 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .entete::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--grad);
+    }
+    .entete .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      font-size: 1.5rem;
+    }
+    .entete h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .entete-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+    .pill strong { color: var(--text); font-weight: 600; }
+
+    .notes-wrap {
+      border-radius: 20px;
+      overflow-x: auto;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .notes-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+    .notes-table thead th {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+    }
+    .notes-table tbody td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    .notes-table tbody tr:last-child td { border-bottom: none; }
+    .notes-table tbody tr { transition: background 0.2s; }
+    .notes-table tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+    .module-name { font-weight: 600; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      min-width: 46px;
+      text-align: center;
+    }
+    .badge.excellent {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .badge.good {
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+    .badge.warn {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .badge.fail {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--red);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .badge.moyenne {
+      background: var(--grad);
+      color: #fff;
+      border: none;
+      font-weight: 800;
+    }
+    .badge.empty {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-mute);
+      border: 1px solid var(--border);
+    }
+
+    /* --- Messages & loader --- */
+    .message {
+      padding: 2.5rem;
+      text-align: center;
+      color: var(--text-dim);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .loader { display: grid; place-items: center; padding: 4rem; }
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 3px solid var(--border);
+      border-top-color: var(--purple);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* --- Responsive : mobile --- */
+    @media (max-width: 720px) {
+      #app { padding: 2rem 1rem; }
+      .topbar { padding: 1rem; }
+      .entete {
+        flex-direction: column;
+        text-align: center;
+      }
+      .entete-meta { justify-content: center; }
+
+      /* Tableau de notes -> cartes modulaires */
+      .notes-wrap {
+        background: transparent;
+        border: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        overflow: visible;
+      }
+      .notes-table {
+        min-width: 0;
+        display: block;
+      }
+      .notes-table thead { display: none; }
+      .notes-table tbody { display: block; }
+
+      .notes-table tbody tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 1rem 1.1rem;
+        margin-bottom: 0.75rem;
+        background: var(--glass);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .notes-table tbody tr:hover { background: var(--glass); }
+      .notes-table tbody tr:last-child { margin-bottom: 0; }
+
+      .notes-table tbody td {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        border: none;
+        padding: 0;
+        font-size: 0.85rem;
+      }
+      .notes-table tbody td::before {
+        content: attr(data-label);
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-dim);
+        font-weight: 600;
+      }
+
+      /* Le nom du module prend toute la largeur, les notes s'alignent en dessous */
+      .notes-table tbody td.module-name {
+        flex: 1 0 100%;
+        font-size: 1rem;
+        font-weight: 700;
+        margin: 0 0 0.1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px dashed var(--border);
+      }
+      .notes-table tbody td.module-name::before { display: none; }
+
+      /* Badge un peu plus compact sur mobile */
+      .notes-table .badge {
+        padding: 0.25rem 0.55rem;
+        font-size: 0.82rem;
+        min-width: 40px;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
-<header class="hero">
-  <div class="top-controls">
-    <button class="lang-btn" id="btnFR">FR</button>
-    <button class="lang-btn active" id="btnAR">AR</button>
-    <button id="themeToggle"><i class="fa-regular fa-moon"></i></button>
-  </div>
-  <div>
-    <h1 id="title">مرحبا بكم في مركز التكوين المهني 03 مستغانم</h1>
-    <p id="subtitle">تخصص إنشاء المواقع (HTML / CSS / JavaScript)</p>
-  </div>
-</header>
-
-<!-- SLIDER FONDU -->
-<div class="slider" id="slider">
-  <img src="img/entry.webp" class="slide-img active">
-  <img src="img/amine.webp" class="slide-img">
-  <img src="img/office.webp" class="slide-img">
-  <img src="img/pc.webp" class="slide-img">
-  <img src="img/side pcs.webp" class="slide-img">
-  <img src="img/students.webp" class="slide-img">
-  <button class="btn-prev" onclick="changeSlide(-1)">❮</button>
-  <button class="btn-next" onclick="changeSlide(1)">❯</button>
-</div>
-
-<!-- CARDS INFO -->
-<section>
-  <div class="grid">
-    <div class="card" id="introCard">
-      <h2>التعريف</h2>
-      <p>تكوين عملي وحديث لتعلم إنشاء مواقع احترافية.</p>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">N</div>
+      <span>Notes</span>
     </div>
-    <div class="card" id="condCard">
-      <h2>الشروط</h2>
-      <p>✔ : من 16 سنة فما فوق <br>✔ المستوى: الثانية ثانوي فما فوق<br>✔ الالتزام بالحضور</p>
-    </div>
-    <div class="card" id="whyCard">
-      <h2>لماذا هذا التكوين؟</h2>
-      <p>⭐ تعلم تطبيقي<br>⭐ مشاريع حقيقية<br>⭐ إنشاء Portfolio<br>⭐ قاعة حديثة</p>
-    </div>
-  </div>
-</section>
+  </header>
 
-<!-- PARCOURS HTML/CSS/JS -->
-<section style="margin:50px auto; max-width:1100px;">
-  <h2 style="text-align:center; margin-bottom:30px; color:var(--accent); text-shadow:var(--neon);">مسار تعلم تطوير المواقع</h2>
+  <main id="app"></main>
 
-  <div class="grid">
-    <div class="card">
-      <img src="img/html.png" alt="HTML" style="width:80px; display:block; margin:0 auto 15px;">
-      <h2>HTML</h2>
-      <p>لغة هيكلية لتحديد محتوى صفحات الويب وتنظيم العناصر.</p>
-    </div>
-    <div class="card">
-      <img src="img/css.png" alt="CSS" style="width:80px; display:block; margin:0 auto 15px;">
-      <h2>CSS</h2>
-      <p>تصميم وتنسيق صفحات الويب وتحكم في الألوان والخطوط والتخطيطات.</p>
-    </div>
-    <div class="card">
-      <img src="img/js.png" alt="JS" style="width:80px; display:block; margin:0 auto 15px;">
-      <h2>JavaScript</h2>
-      <p>لغة برمجة لإضافة التفاعل والديناميكية لصفحات الويب.</p>
-    </div>
-  </div>
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzDDwDnJwJNfQMBis_3iTp7EOKt8sz2kfXwBvZAH8g6I3D4btZXHWycUCEw2rWTlVgDbg/exec";
 
-  <div style="text-align:center; margin-top:40px;">
-    <span class="choice active" data-target="frontend">Frontend</span>
-    <span class="choice" data-target="backend">Backend</span>
-  </div>
+    const app = document.getElementById("app");
+    let DATA = null;
 
-  <div id="frontend" class="grid" style="margin-top:20px;">
-    <div class="card">
-      <img src="img/react.png" alt="React" style="width:80px; display:block; margin:0 auto 15px;">
-      <h2>React</h2>
-      <p>مكتبة JavaScript لإنشاء واجهات ديناميكية وسهلة الصيانة.</p>
-    </div>
-    <div class="card">
-      <img src="img/vuejs.png" alt="Vue.js" style="width:80px; display:block; margin:0 auto 15px;">
-      <h2>Vue.js</h2>
-      <p>إطار عمل JavaScript لتطوير واجهات المستخدم بطريقة بسيطة ومرنة.</p>
-    </div>
-  </div>
+    // ---------- Utilitaires ----------
+    function initials(nom) {
+      const parts = String(nom || "").trim().split(/\s+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return parts[0].slice(0, 2).toUpperCase();
+    }
 
-  <div id="backend" class="grid hidden" style="margin-top:20px;">
-    <div class="card">
-      <img src="img/php.png" alt="PHP" style="width:80px; display:block; margin:0 auto 15px;">
-      <h2>PHP</h2>
-      <p>لغة برمجة للخادم لإنشاء مواقع ديناميكية ومرنة.</p>
-    </div>
-    <div class="card">
-      <img src="img/sql.png" alt="SQL" style="width:80px; display:block; margin:0 auto 15px;">
-      <h2>SQL</h2>
-      <p>لغة لإدارة واسترجاع البيانات من قواعد البيانات.</p>
-    </div>
-    <div class="card">
-      <img src="img/nodejs.png" alt="Node.js" style="width:80px; display:block; margin:0 auto 15px;">
-      <h2>Node.js</h2>
-      <p>تشغيل JavaScript على الخادم لبناء تطبيقات ويب كاملة.</p>
-    </div>
-  </div>
-</section>
+    // Formate une date en dd/mm/yyyy, quel que soit le format reçu
+    function formatDateFr(val) {
+  if (!val) return "—";
+  const s = String(val).trim();
 
-<!-- VIDEO EXPLICATIVE -->
-<section>
-  <div class="card" style="text-align:center;">
-    <h2 style="margin-bottom:15px;">🎥 فيديو شرح التخصص</h2>
-    <video controls style="width:80%;height:500px; border-radius:15px; box-shadow:var(--neon);" poster="img/creation-site-web.jpg">
-      <source src="video/Video_Agent.MP4" type="video/mp4">
-      متصفحك لا يدعم تشغيل الفيديو.
-    </video>
-  </div>
-</section>
-
-<section style="text-align:center;">
-  <a href="https://www.takwin.dz/inscription/248476/35/27/3/2" target="_blank" class="btn-inscription">🔵 التسجيل عبر منصة تكوين – Takwin.dz</a>
-</section>
-
-<section>
-  <div class="card" style="text-align:center;">
-    <h2 style="margin-bottom:15px;">🎥 فيديو شرح كيفية التسجيل</h2>
-    <video controls style="width:90%;height:500px; border-radius:15px; box-shadow:var(--neon);" poster="img/img.jpg">
-      <source src="video/iscriptionmoutakawin.MP4" type="video/mp4">
-      متصفحك لا يدعم تشغيل الفيديو.
-    </video>
-  </div>
-</section>
-
-<!-- MAP -->
-<section>
-  <div class="card">
-    <h2>📍 عنوان المركز</h2>
-    <p style="font-size:1.1rem;">شارع 28 بن عنتر الشارف – مستغانم 27000</p>
-    <div class="map-container">
-      <iframe src="https://www.google.com/maps?q=35.925159657391596,0.09363212449610113&hl=ar&z=17&output=embed"
-      width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-    </div>
-  </div>
-</section>
-
-
-
-<footer>
-  © 2025 – مركز التكوين المهني 03 مستغانم – تخصص إنشاء المواقع
-  <br><p>.Réalisé Par Bentaiba Rafik.</p>
-</footer>
-
-<script>
-/* LANG - default arabe */
-const btnFR=document.getElementById("btnFR");
-const btnAR=document.getElementById("btnAR");
-btnFR.onclick=()=>setLang("fr");
-btnAR.onclick=()=>setLang("ar");
-
-function setLang(lang){
-  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
-  if(lang==="fr"){
-    btnFR.classList.add("active"); btnAR.classList.remove("active");
-    document.getElementById("title").textContent="Bienvenue au CFPA 03 Mostaganem";
-    document.getElementById("subtitle").textContent="Formation professionnelle — Création de sites web (HTML / CSS / JavaScript)";
-    document.getElementById("introCard").innerHTML="<h2>Présentation</h2><p>Une formation moderne, pratique et complète pour apprendre à créer des sites web professionnels.</p>";
-    document.getElementById("condCard").innerHTML="<h2>Conditions</h2><p>✔ Âge : 16 ans et + <br>✔ Niveau minimal : 2ᵉ année Lycée<br>✔ Motivation obligatoire</p>";
-    document.getElementById("whyCard").innerHTML="<h2>Pourquoi choisir ?</h2><p>⭐ Apprentissage pratique<br>⭐ Projets réels<br>⭐ Portfolio<br>⭐ Salle moderne</p>";
-  } else {
-    btnAR.classList.add("active"); btnFR.classList.remove("active");
-    document.getElementById("title").textContent="مرحبا بكم في مركز التكوين المهني 03 مستغانم";
-    document.getElementById("subtitle").textContent="تخصص إنشاء المواقع (HTML / CSS / JavaScript)";
-    document.getElementById("introCard").innerHTML="<h2>التعريف</h2><p>تكوين عملي وحديث لتعلم إنشاء مواقع احترافية.</p>";
-    document.getElementById("condCard").innerHTML="<h2>الشروط</h2><p>✔ السن: من 16 إلى 35 سنة<br>✔ المستوى: الثانية ثانوي فما فوق<br>✔ الالتزام بالحضور</p>";
-    document.getElementById("whyCard").innerHTML="<h2>لماذا هذا التكوين؟</h2><p>⭐ تعلم تطبيقي<br>⭐ مشاريع حقيقية<br>⭐ إنشاء Portfolio<br>⭐ قاعة حديثة</p>";
+  // Format ISO : 2000-05-14T23:00:00.000Z
+  if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+    const d = new Date(s);
+    if (!isNaN(d)) {
+      const d2 = new Date(d.getTime() + 12 * 3600 * 1000);
+      const day = String(d2.getUTCDate()).padStart(2, "0");
+      const month = String(d2.getUTCMonth() + 1).padStart(2, "0");
+      const year = d2.getUTCFullYear();
+      return `${day}/${month}/${year}`;
+    }
   }
+
+  // Format déjà correct (dd/mm/yyyy)
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(s)) return s;
+
+  // Format yyyy-mm-dd simple
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    const [y, m, d] = s.split("-");
+    return `${d}/${m}/${y}`;
+  }
+
+  // Format natif JS : "Mon May 15 2000 00:00:00 GMT+0100 (UTC+01:00)"
+  const m = s.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})/);
+  if (m) {
+    const mois = {
+      Jan: "01", Feb: "02", Mar: "03", Apr: "04", May: "05", Jun: "06",
+      Jul: "07", Aug: "08", Sep: "09", Oct: "10", Nov: "11", Dec: "12"
+    };
+    const key = m[1].slice(0, 3).replace(/^./, c => c.toUpperCase());
+    const mm = mois[key];
+    if (mm) {
+      const dd = String(m[2]).padStart(2, "0");
+      return `${dd}/${mm}/${m[3]}`;
+    }
+  }
+
+  // Fallback : tentative avec new Date()
+  const d = new Date(s);
+  if (!isNaN(d)) {
+    const day = String(d.getDate()).padStart(2, "0");
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const year = d.getFullYear();
+    return `${day}/${month}/${year}`;
+  }
+
+  return s;
 }
 
-/* DARK MODE */
-document.getElementById("themeToggle").onclick=()=>document.documentElement.classList.toggle("dark");
+    function noteClass(n) {
+      if (n >= 14) return "excellent";
+      if (n >= 10) return "good";
+      if (n >= 7)  return "warn";
+      return "fail";
+    }
 
-/* SLIDER FONDU */
-let slideIndex=0;
-const slides=document.querySelectorAll(".slide-img");
-function showSlide(i){slides.forEach(s=>s.classList.remove("active"));slides[i].classList.add("active");}
-function changeSlide(step){slideIndex = (slideIndex + step + slides.length) % slides.length; showSlide(slideIndex);}
-setInterval(()=>{changeSlide(1)},3500);
+    function noteBadge(val) {
+      if (val === "" || val === null || val === undefined) {
+        return `<span class="badge empty">—</span>`;
+      }
+      const n = Number(val);
+      if (isNaN(n)) return `<span class="badge empty">—</span>`;
+      return `<span class="badge ${noteClass(n)}">${n}</span>`;
+    }
 
-/* SWITCH FRONT / BACK */
-document.querySelectorAll('.choice').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelector('.choice.active').classList.remove('active');
-    btn.classList.add('active');
-    document.getElementById('frontend').classList.add('hidden');
-    document.getElementById('backend').classList.add('hidden');
-    document.getElementById(btn.dataset.target).classList.remove('hidden');
-  });
-});
-</script>
+    function render(html) {
+      app.innerHTML = html;
+      app.classList.remove("animate-in");
+      void app.offsetWidth; // force reflow pour rejouer l’animation
+      app.classList.add("animate-in");
+    }
 
+    // ---------- Chargement initial ----------
+    (async () => {
+      app.innerHTML = `<div class="loader"><div class="spinner"></div></div>`;
+      try {
+        const r = await fetch(API_URL);
+        DATA = await r.json();
+        router();
+      } catch (err) {
+        app.innerHTML = `<div class="message">Impossible de charger les données. Réessayez plus tard.</div>`;
+        console.error(err);
+      }
+    })();
+
+    // ---------- Routeur (hash) ----------
+    window.addEventListener("hashchange", () => {
+      if (DATA) router();
+    });
+
+    function router() {
+      const hash = window.location.hash || "#/";
+      const parts = hash.replace(/^#\//, "").split("/");
+      if (parts[0] === "classe" && parts[1]) {
+        afficherStagiaires(decodeURIComponent(parts[1]));
+      } else if (parts[0] === "stagiaire" && parts[1]) {
+        afficherDetail(decodeURIComponent(parts[1]));
+      } else {
+        afficherClasses();
+      }
+    }
+
+    // ---------- Vue 1 : classes ----------
+    function afficherClasses() {
+      const compteur = {};
+      DATA.stagiaires.forEach(s => {
+        if (!s.Classe) return;
+        compteur[s.Classe] = (compteur[s.Classe] || 0) + 1;
+      });
+
+      const classes = Object.keys(compteur).sort((a, b) => a.localeCompare(b, "fr"));
+
+      if (classes.length === 0) {
+        render(`<h1>Choisissez votre classe</h1><div class="message">Aucune classe définie.</div>`);
+        return;
+      }
+
+      render(`
+        <h1>Choisissez votre classe</h1>
+        <p class="subtitle">Sélectionnez une classe pour consulter les stagiaires et leurs notes.</p>
+        <div class="grille">
+          ${classes.map(c => `
+            <a class="carte" href="#/classe/${encodeURIComponent(c)}">
+              <div class="nom-classe">${c}</div>
+              <div class="count">${compteur[c]} stagiaire${compteur[c] > 1 ? "s" : ""}</div>
+            </a>
+          `).join("")}
+        </div>
+      `);
+    }
+
+    // ---------- Vue 2 : stagiaires d'une classe ----------
+    function afficherStagiaires(classe) {
+      const stagiaires = DATA.stagiaires
+        .filter(s => s.Classe === classe)
+        .sort((a, b) => String(a.Nom).localeCompare(String(b.Nom), "fr", { sensitivity: "base" }));
+
+      render(`
+        <a class="retour" href="#/">← Changer de classe</a>
+        <h1>${classe}</h1>
+        <p class="subtitle">${stagiaires.length} stagiaire${stagiaires.length > 1 ? "s" : ""} — cliquez sur un nom pour voir les notes.</p>
+        ${stagiaires.length === 0
+          ? `<div class="message">Aucun stagiaire dans cette classe.</div>`
+          : `<div class="liste-stagiaires">
+              ${stagiaires.map(s => `
+                <a class="stagiaire" href="#/stagiaire/${encodeURIComponent(s.Code)}">
+                  <div class="avatar">${initials(s.Nom)}</div>
+                  <div class="stagiaire-info">
+                    <div class="stagiaire-nom">${s.Nom}</div>
+                    <div class="stagiaire-date">Né(e) le ${formatDateFr(s.DateNaissance)}</div>
+                  </div>
+                  <div class="chevron">›</div>
+                </a>
+              `).join("")}
+            </div>`
+        }
+      `);
+    }
+
+    // ---------- Vue 3 : fiche stagiaire ----------
+    function afficherDetail(code) {
+      const stag = DATA.stagiaires.find(s => s.Code === code);
+      if (!stag) {
+        render(`
+          <a class="retour" href="#/">← Retour</a>
+          <div class="message">Stagiaire introuvable.</div>
+        `);
+        return;
+      }
+
+      const notes = DATA.notes.filter(n => n.Code === code);
+      const retourHref = stag.Classe
+        ? `#/classe/${encodeURIComponent(stag.Classe)}`
+        : `#/`;
+      const retourLabel = stag.Classe ? `← Retour à ${stag.Classe}` : `← Retour`;
+
+      render(`
+        <a class="retour" href="${retourHref}">${retourLabel}</a>
+
+        <div class="entete">
+          <div class="avatar">${initials(stag.Nom)}</div>
+          <div>
+            <h1>${stag.Nom}</h1>
+            <div class="entete-meta">
+              <span class="pill">Classe <strong>${stag.Classe || "—"}</strong></span>
+              <span class="pill">Code <strong>${stag.Code}</strong></span>
+              <span class="pill">Né(e) le <strong>${formatDateFr(stag.DateNaissance)}</strong></span>
+            </div>
+          </div>
+        </div>
+
+        ${notes.length === 0
+          ? `<div class="message">Aucune note enregistrée pour ce stagiaire.</div>`
+          : `<div class="notes-wrap">
+              <table class="notes-table">
+                <thead>
+                  <tr>
+                    <th>Module</th>
+                    <th>Control 1</th>
+                    <th>Control 2</th>
+                    <th>Examen</th>
+                    <th>Moyenne</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${notes.map(n => {
+                    const c1 = Number(n.Control1);
+                    const c2 = Number(n.Control2);
+                    const ex = Number(n.Examen);
+                    const vals = [c1, c2, ex].filter(v => !isNaN(v));
+                    const moyenne = vals.length
+                      ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2)
+                      : null;
+
+                    return `
+                      <tr>
+                        <td class="module-name" data-label="Module">${n.Module}</td>
+                        <td data-label="C1">${noteBadge(n.Control1)}</td>
+                        <td data-label="C2">${noteBadge(n.Control2)}</td>
+                        <td data-label="Ex">${noteBadge(n.Examen)}</td>
+                        <td data-label="Moy">${moyenne !== null
+                          ? `<span class="badge moyenne">${moyenne}</span>`
+                          : `<span class="badge empty">—</span>`}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>`
+        }
+      `);
+    }
+  </script>
 </body>
 </html>
-
